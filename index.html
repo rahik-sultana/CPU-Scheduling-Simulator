@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>CPU Scheduling Algorithm Simulator</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef0f6;--spot1:rgba(95,130,255,.22);--spot2:rgba(255,160,120,.2);--glass:rgba(255,255,255,.58);--gb:rgba(255,255,255,.9);--ink:#182033;--mute:#68718a;--line:rgba(24,32,51,.12);--acc:#2f5bea;--accs:rgba(47,91,234,.12);--field:rgba(255,255,255,.8);--idle:rgba(24,32,51,.06);--sh:0 24px 48px -28px rgba(30,45,110,.35);--tile:linear-gradient(150deg,rgba(255,255,255,.95),rgba(255,255,255,.35));box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1118;--spot1:rgba(70,100,230,.28);--spot2:rgba(230,110,80,.16);--glass:rgba(255,255,255,.05);--gb:rgba(255,255,255,.12);--ink:#e9ecf5;--mute:#8d96ad;--line:rgba(255,255,255,.1);--acc:#86a4ff;--accs:rgba(134,164,255,.16);--field:rgba(255,255,255,.05);--idle:rgba(255,255,255,.06);--sh:0 24px 48px -28px #000;--tile:linear-gradient(150deg,rgba(255,255,255,.18),rgba(255,255,255,.03))}}
+:root[data-theme="dark"]{--bg:#0e1118;--spot1:rgba(70,100,230,.28);--spot2:rgba(230,110,80,.16);--glass:rgba(255,255,255,.05);--gb:rgba(255,255,255,.12);--ink:#e9ecf5;--mute:#8d96ad;--line:rgba(255,255,255,.1);--acc:#86a4ff;--accs:rgba(134,164,255,.16);--field:rgba(255,255,255,.05);--idle:rgba(255,255,255,.06);--sh:0 24px 48px -28px #000;--tile:linear-gradient(150deg,rgba(255,255,255,.18),rgba(255,255,255,.03))}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;min-height:100vh;color:var(--ink);font:400 15px/1.55 Figtree,system-ui,sans-serif;font-feature-settings:"tnum";background:radial-gradient(700px 480px at 8% -5%,var(--spot1),transparent 70%),radial-gradient(640px 460px at 95% 8%,var(--spot2),transparent 70%),var(--bg);background-attachment:fixed;overflow-x:hidden}
+.wrap{max-width:1120px;margin:0 auto;padding:34px 22px 64px}
+.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.tile{display:grid;place-items:center;width:40px;height:40px;border-radius:13px;color:var(--acc);background:var(--tile);border:1px solid var(--gb);box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 6px 14px -8px rgba(30,45,110,.45);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);flex:none}
+header{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;margin-bottom:28px}
+.brand{display:flex;gap:16px;align-items:center}
+.tile.lg{width:54px;height:54px;border-radius:17px}.tile.lg .i{width:28px;height:28px}
+h1{font:700 clamp(26px,4vw,40px)/1.05 'Bricolage Grotesque',sans-serif;letter-spacing:-.03em;margin:0}
+.sub{margin:6px 0 0;color:var(--mute)}
+.mode{display:flex;padding:4px;gap:2px;border-radius:12px;background:var(--glass);border:1px solid var(--gb);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.mode button{border:0;background:transparent;color:var(--mute);width:34px;height:30px;border-radius:9px;display:grid;place-items:center;cursor:pointer}
+.mode button[aria-pressed="true"]{background:var(--accs);color:var(--acc)}
+button:focus-visible,input:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 10px}
+.tabs button{display:flex;align-items:center;gap:8px;white-space:nowrap;border:1px solid var(--line);background:transparent;color:var(--mute);font:500 14px Figtree,sans-serif;padding:8px 14px 8px 11px;border-radius:999px;cursor:pointer;transition:.15s}
+.tabs button:hover{color:var(--ink);border-color:var(--mute)}
+.tabs button[aria-pressed="true"]{background:var(--glass);color:var(--ink);border-color:var(--acc);box-shadow:0 0 0 3px var(--accs)}
+.tabs button[aria-pressed="true"] .i{color:var(--acc)}
+.tabs .i{width:17px;height:17px}
+.hero{margin-top:10px;padding:26px;border-radius:24px;background:var(--glass);border:1px solid var(--gb);box-shadow:var(--sh),inset 0 1px 0 rgba(255,255,255,.4);backdrop-filter:blur(22px) saturate(150%);-webkit-backdrop-filter:blur(22px) saturate(150%)}
+.hh{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:22px}
+h2{font:600 20px 'Bricolage Grotesque',sans-serif;letter-spacing:-.02em;margin:0}
+.desc{margin:2px 0 0;color:var(--mute);font-size:14px}
+.scroll{overflow-x:auto}
+.track{position:relative;height:64px;border-radius:14px;background:var(--idle)}
+.blk{position:absolute;top:0;bottom:0;display:grid;place-items:center;color:#fff;font:600 14px Figtree;border:2px solid transparent;background-clip:padding-box;border-radius:14px;overflow:hidden;animation:in .55s cubic-bezier(.2,.8,.2,1) both;transform-origin:left;box-shadow:inset 0 1px 0 rgba(255,255,255,.35)}
+.blk.idle{background:none;color:var(--mute);font-weight:500;box-shadow:none}
+.axis{position:relative;height:24px;margin-top:8px}
+.axis i{position:absolute;transform:translateX(-50%);font:500 12.5px Figtree;color:var(--mute);font-style:normal}
+.axis i:first-child{transform:none}
+@keyframes in{from{opacity:0;transform:scaleX(.5)}}
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);margin:30px 0 8px}
+.m{display:flex;gap:14px;align-items:center;padding:4px 20px}
+.m+.m{border-left:1px solid var(--line)}
+.m:first-child{padding-left:0}
+.m b{display:block;font:700 30px/1 'Bricolage Grotesque',sans-serif;letter-spacing:-.03em}
+.m span{color:var(--mute);font-size:13px}
+@media(max-width:760px){.metrics{grid-template-columns:1fr 1fr;row-gap:20px}.m:nth-child(3){border-left:0;padding-left:0}}
+.cols{display:grid;grid-template-columns:minmax(0,370px) minmax(0,1fr);gap:44px;margin-top:34px;padding-top:30px;border-top:1px solid var(--line)}
+@media(max-width:900px){.cols{grid-template-columns:1fr;gap:34px}}
+table{width:100%;border-collapse:collapse}
+th{font:500 13px Figtree;color:var(--mute);text-align:left;padding:14px 6px 8px}
+td{padding:5px 6px}
+.cols h2{margin-bottom:2px}
+input[type=number]{width:100%;background:var(--field);border:1px solid var(--line);color:var(--ink);border-radius:10px;padding:8px 10px;font:500 14px Figtree;font-variant-numeric:tabular-nums}
+.pid{font-weight:600;white-space:nowrap}
+.dot{display:inline-block;width:10px;height:10px;border-radius:4px;margin-right:9px;vertical-align:-1px}
+.x{border:0;background:transparent;color:var(--mute);cursor:pointer;border-radius:8px;width:30px;height:30px;display:grid;place-items:center}
+.x:hover{color:#d9453d;background:rgba(217,69,61,.1)}
+.x .i{width:16px;height:16px}
+.q{display:flex;align-items:center;justify-content:space-between;margin-top:12px;color:var(--mute)}
+.q input{width:76px}
+.acts{display:flex;gap:10px;margin-top:16px}
+.btn{display:flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--field);color:var(--ink);border-radius:11px;padding:9px 14px;font:500 14px Figtree;cursor:pointer}
+.btn:hover{border-color:var(--acc);color:var(--acc)}
+.btn .i{width:16px;height:16px}
+.note{color:var(--mute);font-size:13px;margin:14px 0 0}
+.res table td,.res table th{text-align:right;padding:11px 8px;border-bottom:1px solid var(--line)}
+.res th:first-child,.res td:first-child{text-align:left}
+.res tbody tr:last-child td{border-bottom:0}
+.res tfoot td{font-weight:600;border-top:1.5px solid var(--ink);border-bottom:0}
+.res td{font-variant-numeric:tabular-nums}
+.res .sub2{color:var(--mute);font-size:13px;margin:0 0 8px}
+.hero{position:relative}.hero>*{position:relative}.hero::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(180deg,rgba(255,255,255,.45),transparent 36%);opacity:.5}
+:root[data-theme="dark"] .hero::before{opacity:.1}
+.hero,.tile,.mode,input,.btn,.cr,.tabs button{transition:background-color .3s,border-color .3s,color .3s,box-shadow .3s}
+.blk{cursor:default}.blk:not(.idle):hover{filter:brightness(1.1) saturate(1.1)}
+#rows tr{border-radius:10px}#rows tr:hover td{background:var(--idle)}#rows tr:hover td:first-child{border-radius:10px 0 0 10px}#rows tr:hover td:last-child{border-radius:0 10px 10px 0}
+input[type=number]:hover{border-color:var(--mute)}input[type=number]:focus{border-color:var(--acc);box-shadow:0 0 0 3px var(--accs);outline:0}
+.sub2{color:var(--mute);font-size:13.5px;margin:2px 0 12px}
+.cmp{margin-top:36px;padding-top:30px;border-top:1px solid var(--line)}
+.cr{display:grid;grid-template-columns:160px 1fr 130px;align-items:center;gap:18px;width:100%;border:0;background:transparent;color:var(--ink);font:500 14px Figtree,sans-serif;padding:10px 12px;border-radius:14px;cursor:pointer;text-align:left}
+.cr:hover{background:var(--glass)}.cr.on{background:var(--glass);box-shadow:inset 0 0 0 1px var(--acc)}
+.cn{display:flex;align-items:center;gap:10px}.cn .i{width:17px;height:17px;color:var(--mute)}.cr.on .cn .i{color:var(--acc)}
+.ct{height:10px;border-radius:99px;background:var(--idle);overflow:hidden}
+.ct i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--acc),color-mix(in srgb,var(--acc) 45%,#ff8f6b));animation:in .6s cubic-bezier(.2,.8,.2,1) both;transform-origin:left}
+.cv{display:flex;align-items:center;justify-content:flex-end;gap:8px;font-weight:600;font-variant-numeric:tabular-nums}
+.cv em{font:600 11px Figtree,sans-serif;font-style:normal;color:#1a9a72;background:rgba(31,163,122,.15);padding:2px 9px;border-radius:99px}
+@media(max-width:600px){.cr{grid-template-columns:104px 1fr 56px;gap:10px}.cv em{display:none}}
+.m b small{font:500 14px Figtree,sans-serif;color:var(--mute);letter-spacing:0;margin-left:5px}
+.presets{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-top:16px}
+.presets>span{color:var(--mute);font-size:13px;margin-right:2px}
+.chipb{border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:999px;padding:5px 12px;font:500 13px Figtree,sans-serif;cursor:pointer;transition:background-color .2s,border-color .2s,color .2s}
+.chipb:hover{border-color:var(--acc);color:var(--acc);background:var(--accs)}
+.chipb:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.order{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:18px;padding:10px 14px;border-radius:14px;background:var(--idle)}
+.ol{color:var(--mute);font-size:13px;margin-right:6px}
+.op{display:inline-flex;align-items:center;gap:7px;font:600 13px Figtree,sans-serif;padding:4px 11px;border-radius:99px;background:var(--glass);border:1px solid var(--line)}
+.op::before{content:"";width:8px;height:8px;border-radius:3px;background:var(--c)}
+.op.idle{color:var(--mute);font-weight:500;letter-spacing:.03em}
+.op.idle::before{background:transparent;border:1.5px dashed var(--mute)}
+.oa{color:var(--mute);font-size:13px}
+.tip{position:fixed;z-index:50;pointer-events:none;min-width:160px;padding:11px 13px;border-radius:14px;background:color-mix(in srgb,var(--bg) 78%,transparent);border:1px solid var(--gb);box-shadow:0 18px 40px -16px rgba(10,20,60,.45);backdrop-filter:blur(18px) saturate(160%);-webkit-backdrop-filter:blur(18px) saturate(160%);font-size:13px;opacity:0;transform:translate(-50%,calc(-100% - 16px)) scale(.96);transition:opacity .15s,transform .15s}
+.tip.on{opacity:1;transform:translate(-50%,calc(-100% - 16px)) scale(1)}
+.tip .th{display:flex;align-items:center;font:600 14px Figtree,sans-serif;margin-bottom:6px}
+.tip .tr{display:flex;justify-content:space-between;gap:20px;line-height:1.7}
+.tip .tr span{color:var(--mute)}.tip .tr b{font-weight:600;font-variant-numeric:tabular-nums}
+.ch{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap}
+.seg2{display:flex;padding:3px;gap:2px;border-radius:11px;background:var(--glass);border:1px solid var(--gb)}
+.seg2 button{border:0;background:transparent;color:var(--mute);font:500 13px Figtree,sans-serif;padding:6px 12px;border-radius:8px;cursor:pointer}
+.seg2 button[aria-pressed="true"]{background:var(--accs);color:var(--acc)}
+.seg2 button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.cr{grid-template-columns:190px 1fr 170px}
+.cv{flex-direction:column;align-items:flex-end;gap:0;line-height:1.35}
+.cvt{display:flex;align-items:center;gap:8px}
+.cv small{color:var(--mute);font-weight:500;font-size:12.5px}
+@media(max-width:600px){.cr{grid-template-columns:96px 1fr 76px;gap:10px}.cv small,.cv em{display:none}}
+@media(prefers-reduced-motion:reduce){.blk,.ct i{animation:none}.tip{transition:none}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="cpu" viewBox="0 0 24 24"><rect x="6.5" y="6.5" width="11" height="11" rx="2.5"/><rect x="10" y="10" width="4" height="4" rx="1"/><path d="M9 3v3M15 3v3M9 18v3M15 18v3M3 9h3M3 15h3M18 9h3M18 15h3"/></symbol>
+<symbol id="fcfs" viewBox="0 0 24 24"><path d="M4 7h9M4 12h9M4 17h5"/><path d="M16 8l4 4-4 4"/></symbol>
+<symbol id="bolt" viewBox="0 0 24 24"><path d="M13 2.5L4.5 13.5H11l-1 8 8.5-11H12z"/></symbol>
+<symbol id="timer" viewBox="0 0 24 24"><circle cx="12" cy="13.5" r="7.5"/><path d="M12 9.5v4l2.5 1.8M9.5 2.5h5"/></symbol>
+<symbol id="flag" viewBox="0 0 24 24"><path d="M5.5 21V4M5.5 4.5h11l-2.2 3.8 2.2 3.7h-11"/></symbol>
+<symbol id="layers" viewBox="0 0 24 24"><path d="M12 3.5l9 4.8-9 4.8-9-4.8z"/><path d="M3 13l9 4.8 9-4.8"/></symbol>
+<symbol id="rr" viewBox="0 0 24 24"><path d="M20 11.5A8 8 0 0 0 6.2 7L4 9.2M4 4.5v4.7h4.7"/><path d="M4 12.5A8 8 0 0 0 17.8 17l2.2-2.2M20 19.5v-4.7h-4.7"/></symbol>
+<symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></symbol>
+<symbol id="moon" viewBox="0 0 24 24"><path d="M20.5 13.5A8.5 8.5 0 1 1 10.5 3.5a6.8 6.8 0 0 0 10 10z"/></symbol>
+<symbol id="plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+<symbol id="shuffle" viewBox="0 0 24 24"><path d="M16 4h4v4M20 4L4 20M16 20h4v-4M14.5 14.5L20 20M4 4l5 5"/></symbol>
+<symbol id="x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+<symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol>
+<symbol id="loop" viewBox="0 0 24 24"><path d="M17 3.5l3.5 3.5L17 10.5M3.5 11V10a3.5 3.5 0 0 1 3.5-3.5h13.5M7 20.5L3.5 17 7 13.5M20.5 13v1a3.5 3.5 0 0 1-3.5 3.5H3.5"/></symbol>
+<symbol id="gauge" viewBox="0 0 24 24"><path d="M4.2 18a9 9 0 1 1 15.6 0"/><path d="M12 14l4-4.5"/><circle cx="12" cy="14" r="1.2"/></symbol>
+</defs></svg>
+
+<div class="wrap">
+ <header>
+  <div class="brand">
+   <div class="tile lg"><svg class="i"><use href="#cpu"/></svg></div>
+   <div><h1>CPU Scheduling Algorithm Simulator</h1><p class="sub">Pick an algorithm, edit the processes, and see how the CPU gets shared.</p></div>
+  </div>
+  <div class="mode" role="group" aria-label="Theme">
+   <button id="tl" aria-label="Light mode"><svg class="i"><use href="#sun"/></svg></button>
+   <button id="td" aria-label="Dark mode"><svg class="i"><use href="#moon"/></svg></button>
+  </div>
+ </header>
+
+ <nav class="tabs" id="tabs" aria-label="Algorithm"></nav>
+
+ <section class="hero">
+  <div class="hh"><div><h2 id="gt"></h2><p class="desc" id="desc"></p></div></div>
+  <div class="scroll"><div id="gw"><div class="track" id="track"></div><div class="axis" id="axis"></div></div></div>
+  <div class="order" id="order"></div>
+  <div class="metrics" id="metrics"></div>
+ </section>
+
+ <div class="cols">
+  <section>
+   <h2>Processes</h2>
+   <table><thead><tr><th>Name</th><th>Arrival</th><th>Burst</th><th>Priority</th><th></th></tr></thead><tbody id="rows"></tbody></table>
+   <div class="q" id="qrow"><label for="q">Time quantum</label><input type="number" id="q" min="1" value="2"></div>
+   <div class="acts"><button class="btn" id="add"><svg class="i"><use href="#plus"/></svg>Add process</button><button class="btn" id="rand"><svg class="i"><use href="#shuffle"/></svg>Randomize</button></div>
+   <div class="presets" role="group" aria-label="Quick test presets"><span>Presets</span><button class="chipb" data-p="bal">Balanced</button><button class="chipb" data-p="conv">Convoy Effect</button><button class="chipb" data-p="idle">Idle Gap</button></div>
+   <p class="note">A lower priority number means higher priority.</p>
+  </section>
+  <section class="res">
+   <h2>Results</h2>
+   <p class="sub2">All times in ms. Turnaround = completion − arrival. Waiting = turnaround − burst.</p>
+   <div class="scroll"><table id="rtab"></table></div>
+  </section>
+ </div>
+ <section class="cmp" id="cmp"></section>
+ <div class="tip" id="tip" role="tooltip"></div>
+</div>
+
+<script>
+const A={FCFS:['FCFS','fcfs','First come, first served','Processes run in the order they arrive. Simple, but a long job can hold up everything behind it.'],SJF:['SJF','bolt','Shortest job first','Of the processes that are ready, the one with the smallest burst runs next, and it is never interrupted.'],SRTF:['SRTF','timer','Shortest remaining time first','The preemptive form of SJF: a new arrival with less work left takes over the CPU.'],PRI:['Priority','flag','Priority scheduling','The ready process with the highest priority runs until it finishes.'],PRIP:['Priority (P)','layers','Preemptive priority','A newly arrived process with a higher priority interrupts the one that is running.'],RR:['Round Robin','rr','Round robin','Every process gets one time quantum, then goes to the back of the queue.']};
+const C=['#3b6df0','#e5703a','#1fa37a','#c2489c','#8a5cf0','#d9a21b','#0fa3b8','#e0524f','#5f8a2a','#6b7280'];
+let algo='FCFS',cmpM='wt';
+let procs=[[0,5,2],[1,3,1],[2,8,4],[3,6,3]].map((p,i)=>({id:'P'+(i+1),at:p[0],bt:p[1],pr:p[2]}));
+const $=s=>document.querySelector(s),col=i=>C[i%C.length],ic=n=>`<svg class="i"><use href="#${n}"/></svg>`;
+
+function sim(ps,al,q){
+ const P=ps.map(p=>({...p,rem:p.bt,st:null,ct:0})),n=P.length,tl=[];let t=0,done=0;
+ const push=(id,s,e)=>{const l=tl[tl.length-1];if(l&&l.id===id&&l.e===s)l.e=e;else tl.push({id,s,e})};
+ if(al==='RR'){
+  const qu=[],seen=new Set();
+  const arr=()=>P.filter(p=>p.at<=t&&!seen.has(p.id)).sort((a,b)=>a.at-b.at).forEach(p=>{qu.push(p);seen.add(p.id)});
+  arr();
+  while(done<n){
+   if(!qu.length){const nx=Math.min(...P.filter(p=>!seen.has(p.id)).map(p=>p.at));push('idle',t,nx);t=nx;arr();continue}
+   const p=qu.shift();if(p.st===null)p.st=t;
+   const d=Math.min(q,p.rem);push(p.id,t,t+d);t+=d;p.rem-=d;arr();
+   if(p.rem>0)qu.push(p);else{p.ct=t;done++}
+  }
+ }else{
+  const key={FCFS:p=>p.at,SJF:p=>p.bt,SRTF:p=>p.rem,PRI:p=>p.pr,PRIP:p=>p.pr}[al],pre=al==='SRTF'||al==='PRIP';let cur=null;
+  while(done<n){
+   const rd=P.filter(p=>p.at<=t&&p.rem>0);
+   if(!rd.length){const nx=Math.min(...P.filter(p=>p.rem>0).map(p=>p.at));push('idle',t,nx);t=nx;cur=null;continue}
+   const p=(!pre&&cur&&cur.rem>0)?cur:rd.sort((a,b)=>key(a)-key(b)||a.at-b.at)[0];
+   cur=p;if(p.st===null)p.st=t;
+   const d=pre?1:p.rem;push(p.id,t,t+d);t+=d;p.rem-=d;
+   if(!p.rem){p.ct=t;done++;cur=null}
+  }
+ }
+ P.forEach(p=>{p.tat=p.ct-p.at;p.wt=p.tat-p.bt;p.rt=p.st-p.at});
+ return{P,tl,end:t};
+}
+function render(){
+ const q=Math.max(1,+$('#q').value||1),valid=procs.filter(p=>p.bt>0);
+ $('#gt').textContent=A[algo][2]+(algo==='RR'?' (quantum '+q+')':'');
+ $('#desc').textContent=A[algo][3];
+ if(!valid.length)return;compare(valid,q);
+ const r=sim(valid,algo,q),N=r.P.length,avg=k=>(r.P.reduce((a,p)=>a+p[k],0)/N).toFixed(2);
+ const busy=r.tl.filter(s=>s.id!=='idle').reduce((a,s)=>a+s.e-s.s,0),t0=r.tl[0].s,total=r.end-t0;
+ $('#metrics').innerHTML=[['clock','Average waiting',avg('wt')+'<small>ms</small>'],['loop','Average turnaround',avg('tat')+'<small>ms</small>'],['bolt','Average response',avg('rt')+'<small>ms</small>'],['gauge','CPU utilization',Math.round(busy/total*100)+'%']]
+  .map(m=>`<div class="m"><div class="tile">${ic(m[0])}</div><div><b>${m[2]}</b><span>${m[1]}</span></div></div>`).join('');
+ const idx=id=>procs.findIndex(p=>p.id===id);
+ $('#gw').style.width=`max(100%,${Math.max(total*48,320)}px)`;
+ $('#track').innerHTML=r.tl.map(s=>`<div data-id="${s.id}" data-s="${s.s}" data-e="${s.e}" data-c="${s.id==='idle'?'':col(idx(s.id))}" class="blk ${s.id==='idle'?'idle':''}" style="left:${(s.s-t0)/total*100}%;width:${(s.e-s.s)/total*100}%;${s.id==='idle'?'':'background-color:'+col(idx(s.id))+';background-image:linear-gradient(180deg,rgba(255,255,255,.22),rgba(255,255,255,0))'}">${s.id==='idle'?'idle':s.id}</div>`).join('');
+ $('#axis').innerHTML=[...new Set([t0,...r.tl.map(s=>s.e)])].map(v=>`<i style="left:${(v-t0)/total*100}%">${v}</i>`).join('');
+ $('#order').innerHTML='<span class="ol">Execution order</span>'+r.tl.map(s=>s.id==='idle'?'<span class="op idle">IDLE</span>':`<span class="op" style="--c:${col(idx(s.id))}">${s.id}</span>`).join('<span class="oa" aria-hidden="true">→</span>');
+ $('#rtab').innerHTML='<thead><tr><th>Process</th><th>Arrival</th><th>Burst</th><th>Priority</th><th>Finish</th><th>Turnaround</th><th>Waiting</th><th>Response</th></tr></thead><tbody>'+
+  r.P.map(p=>`<tr><td class="pid"><span class="dot" style="background:${col(idx(p.id))}"></span>${p.id}</td>${[p.at,p.bt,p.pr,p.ct,p.tat,p.wt,p.rt].map(v=>`<td>${v}</td>`).join('')}</tr>`).join('')+
+  `</tbody><tfoot><tr><td>Average</td><td></td><td></td><td></td><td></td><td>${avg('tat')}</td><td>${avg('wt')}</td><td>${avg('rt')}</td></tr></tfoot>`;
+}
+function compare(valid,q){
+ const rs=Object.keys(A).map(k=>{const r=sim(valid,k,q),n=r.P.length;return{k,wt:r.P.reduce((a,p)=>a+p.wt,0)/n,tat:r.P.reduce((a,p)=>a+p.tat,0)/n}});
+ const M=cmpM,max=Math.max(...rs.map(r=>r[M]))||1,min=Math.min(...rs.map(r=>r[M])),oth=M==='wt'?'tat':'wt',nm=k=>A[k][0]+(k==='RR'?' (q='+q+')':'');
+ $('#cmp').innerHTML='<div class="ch"><div><h2>Compare algorithms</h2><p class="sub2">Same processes, every algorithm. Shorter is better. Select a row to view it above.</p></div><div class="seg2" role="group" aria-label="Compare by"><button data-m="wt" aria-pressed="'+(M==='wt')+'">Waiting time</button><button data-m="tat" aria-pressed="'+(M==='tat')+'">Turnaround time</button></div></div>'+
+  rs.map(r=>`<button class="cr ${r.k===algo?'on':''}" data-a="${r.k}"><span class="cn">${ic(A[r.k][1])}${nm(r.k)}</span><span class="ct"><i style="width:${Math.max(r[M]/max*100,3)}%"></i></span><span class="cv"><span class="cvt">${r[M]===min?'<em>Lowest</em>':''}<b>${r[M].toFixed(2)} ms</b></span><small>${oth==='wt'?'Waiting':'Turnaround'} ${r[oth].toFixed(2)} ms</small></span></button>`).join('');
+}
+function rows(){
+ $('#rows').innerHTML=procs.map((p,i)=>`<tr><td class="pid"><span class="dot" style="background:${col(i)}"></span>${p.id}</td>`+
+  ['at','bt','pr'].map(k=>`<td><input type="number" min="${k==='at'?0:1}" value="${p[k]}" data-i="${i}" data-k="${k}" aria-label="${p.id} ${k}"></td>`).join('')+
+  `<td><button class="x" data-del="${i}" aria-label="Remove ${p.id}">${ic('x')}</button></td></tr>`).join('');
+}
+function tabs(){
+ $('#tabs').innerHTML=Object.entries(A).map(([k,v])=>`<button data-a="${k}" aria-pressed="${k===algo}">${ic(v[1])}${v[0]}</button>`).join('');
+ $('#qrow').style.display=algo==='RR'?'flex':'none';
+}
+$('#cmp').onclick=e=>{const m=e.target.closest('[data-m]');if(m){cmpM=m.dataset.m;render();return}const b=e.target.closest('[data-a]');if(b){algo=b.dataset.a;tabs();render();window.scrollTo({top:0,behavior:'smooth'})}};
+$('#tabs').onclick=e=>{const b=e.target.closest('[data-a]');if(b){algo=b.dataset.a;tabs();render()}};
+$('#rows').oninput=e=>{const t=e.target;if(t.dataset.k){procs[t.dataset.i][t.dataset.k]=Math.max(0,+t.value||0);render()}};
+$('#rows').onclick=e=>{const d=e.target.closest('[data-del]');if(d&&procs.length>1){procs.splice(+d.dataset.del,1);procs.forEach((p,i)=>p.id='P'+(i+1));rows();render()}};
+$('#q').oninput=render;
+$('#add').onclick=()=>{if(procs.length<10){procs.push({id:'P'+(procs.length+1),at:procs.length,bt:3,pr:1});rows();render()}};
+$('#rand').onclick=()=>{const n=4+Math.floor(Math.random()*3);procs=Array.from({length:n},(_,i)=>({id:'P'+(i+1),at:Math.floor(Math.random()*7),bt:1+Math.floor(Math.random()*9),pr:1+Math.floor(Math.random()*5)}));rows();render()};
+const tip=$('#tip');
+function showTip(e){const b=e.target.closest&&e.target.closest('.blk');if(!b){tip.classList.remove('on');return}
+ const id=b.dataset.id,s=+b.dataset.s,f=+b.dataset.e,idle=id==='idle';
+ tip.innerHTML=`<div class="th"><span class="dot" style="background:${idle?'var(--mute)':b.dataset.c}"></span>${idle?'CPU idle':id}</div><div class="tr"><span>Start</span><b>${s} ms</b></div><div class="tr"><span>Finish</span><b>${f} ms</b></div><div class="tr"><span>Duration</span><b>${f-s} ms</b></div>`;
+ tip.style.left=Math.min(Math.max(e.clientX,100),innerWidth-100)+'px';tip.style.top=e.clientY+'px';tip.classList.add('on')}
+const trk=$('#track');['pointermove','pointerdown'].forEach(n=>trk.addEventListener(n,showTip));
+trk.addEventListener('pointerleave',()=>tip.classList.remove('on'));
+addEventListener('scroll',()=>tip.classList.remove('on'),{passive:true});
+const PRESETS={bal:[[0,6,2],[1,4,1],[2,2,4],[3,3,3]],conv:[[0,12,3],[1,2,1],[2,1,2],[3,2,4]],idle:[[2,2,2],[5,3,1],[10,4,3]]};
+$('.presets').onclick=e=>{const b=e.target.closest('[data-p]');if(!b)return;procs=PRESETS[b.dataset.p].map((p,i)=>({id:'P'+(i+1),at:p[0],bt:p[1],pr:p[2]}));rows();render()};
+function theme(m){document.documentElement.dataset.theme=m;$('#tl').setAttribute('aria-pressed',m==='light');$('#td').setAttribute('aria-pressed',m==='dark')}
+$('#tl').onclick=()=>theme('light');$('#td').onclick=()=>theme('dark');
+theme(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');
+tabs();rows();render();
+</script>
+</body>
+</html>

@@ -7,9 +7,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#eef0f6;--spot1:rgba(95,130,255,.22);--spot2:rgba(255,160,120,.2);--glass:rgba(255,255,255,.58);--gb:rgba(255,255,255,.9);--ink:#182033;--mute:#68718a;--line:rgba(24,32,51,.12);--acc:#2f5bea;--accs:rgba(47,91,234,.12);--field:rgba(255,255,255,.8);--idle:rgba(24,32,51,.06);--sh:0 24px 48px -28px rgba(30,45,110,.35);--tile:linear-gradient(150deg,rgba(255,255,255,.95),rgba(255,255,255,.35));box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1118;--spot1:rgba(70,100,230,.28);--spot2:rgba(230,110,80,.16);--glass:rgba(255,255,255,.05);--gb:rgba(255,255,255,.12);--ink:#e9ecf5;--mute:#8d96ad;--line:rgba(255,255,255,.1);--acc:#86a4ff;--accs:rgba(134,164,255,.16);--field:rgba(255,255,255,.05);--idle:rgba(255,255,255,.06);--sh:0 24px 48px -28px #000;--tile:linear-gradient(150deg,rgba(255,255,255,.18),rgba(255,255,255,.03))}}
-:root[data-theme="dark"]{--bg:#0e1118;--spot1:rgba(70,100,230,.28);--spot2:rgba(230,110,80,.16);--glass:rgba(255,255,255,.05);--gb:rgba(255,255,255,.12);--ink:#e9ecf5;--mute:#8d96ad;--line:rgba(255,255,255,.1);--acc:#86a4ff;--accs:rgba(134,164,255,.16);--field:rgba(255,255,255,.05);--idle:rgba(255,255,255,.06);--sh:0 24px 48px -28px #000;--tile:linear-gradient(150deg,rgba(255,255,255,.18),rgba(255,255,255,.03))}
+:root{color-scheme:light;--bg:#eef0f6;--spot1:rgba(95,130,255,.22);--spot2:rgba(255,160,120,.2);--glass:rgba(255,255,255,.58);--gb:rgba(255,255,255,.9);--ink:#182033;--mute:#68718a;--line:rgba(24,32,51,.12);--acc:#2f5bea;--accs:rgba(47,91,234,.12);--field:rgba(255,255,255,.8);--idle:rgba(24,32,51,.06);--sh:0 24px 48px -28px rgba(30,45,110,.35);--tile:linear-gradient(150deg,rgba(255,255,255,.95),rgba(255,255,255,.35));box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0e1118;--spot1:rgba(70,100,230,.28);--spot2:rgba(230,110,80,.16);--glass:rgba(255,255,255,.05);--gb:rgba(255,255,255,.12);--ink:#e9ecf5;--mute:#8d96ad;--line:rgba(255,255,255,.1);--acc:#86a4ff;--accs:rgba(134,164,255,.16);--field:rgba(255,255,255,.05);--idle:rgba(255,255,255,.06);--sh:0 24px 48px -28px #000;--tile:linear-gradient(150deg,rgba(255,255,255,.18),rgba(255,255,255,.03))}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0e1118;--spot1:rgba(70,100,230,.28);--spot2:rgba(230,110,80,.16);--glass:rgba(255,255,255,.05);--gb:rgba(255,255,255,.12);--ink:#e9ecf5;--mute:#8d96ad;--line:rgba(255,255,255,.1);--acc:#86a4ff;--accs:rgba(134,164,255,.16);--field:rgba(255,255,255,.05);--idle:rgba(255,255,255,.06);--sh:0 24px 48px -28px #000;--tile:linear-gradient(150deg,rgba(255,255,255,.18),rgba(255,255,255,.03))}
 *{box-sizing:border-box}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
 body{margin:0;min-height:100vh;color:var(--ink);font:400 15px/1.55 Figtree,system-ui,sans-serif;font-feature-settings:"tnum";background:radial-gradient(700px 480px at 8% -5%,var(--spot1),transparent 70%),radial-gradient(640px 460px at 95% 8%,var(--spot2),transparent 70%),var(--bg);background-attachment:fixed;overflow-x:hidden}
@@ -35,13 +35,18 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--acc);outline-of
 .hh{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:22px}
 h2{font:600 20px 'Bricolage Grotesque',sans-serif;letter-spacing:-.02em;margin:0}
 .desc{margin:2px 0 0;color:var(--mute);font-size:14px}
-.scroll{overflow-x:auto}
+.scroll{overflow-x:auto;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+.scroll::-webkit-scrollbar,.tabs::-webkit-scrollbar{height:6px}
+.scroll::-webkit-scrollbar-track,.tabs::-webkit-scrollbar-track{background:transparent}
+.scroll::-webkit-scrollbar-thumb,.tabs::-webkit-scrollbar-thumb{background:var(--line);border-radius:99px}
+.scroll::-webkit-scrollbar-thumb:hover,.tabs::-webkit-scrollbar-thumb:hover{background:var(--mute)}
 .track{position:relative;height:64px;border-radius:14px;background:var(--idle)}
 .blk{position:absolute;top:0;bottom:0;display:grid;place-items:center;color:#fff;font:600 14px Figtree;border:2px solid transparent;background-clip:padding-box;border-radius:14px;overflow:hidden;animation:in .55s cubic-bezier(.2,.8,.2,1) both;transform-origin:left;box-shadow:inset 0 1px 0 rgba(255,255,255,.35)}
 .blk.idle{background:none;color:var(--mute);font-weight:500;box-shadow:none}
 .axis{position:relative;height:24px;margin-top:8px}
 .axis i{position:absolute;transform:translateX(-50%);font:500 12.5px Figtree;color:var(--mute);font-style:normal}
 .axis i:first-child{transform:none}
+.axis i:last-child{transform:translateX(-100%)}
 @keyframes in{from{opacity:0;transform:scaleX(.5)}}
 .metrics{display:grid;grid-template-columns:repeat(4,1fr);margin:30px 0 8px}
 .m{display:flex;gap:14px;align-items:center;padding:4px 20px}
@@ -109,17 +114,34 @@ input[type=number]:hover{border-color:var(--mute)}input[type=number]:focus{borde
 .tip .th{display:flex;align-items:center;font:600 14px Figtree,sans-serif;margin-bottom:6px}
 .tip .tr{display:flex;justify-content:space-between;gap:20px;line-height:1.7}
 .tip .tr span{color:var(--mute)}.tip .tr b{font-weight:600;font-variant-numeric:tabular-nums}
-.ch{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap}
-.seg2{display:flex;padding:3px;gap:2px;border-radius:11px;background:var(--glass);border:1px solid var(--gb)}
-.seg2 button{border:0;background:transparent;color:var(--mute);font:500 13px Figtree,sans-serif;padding:6px 12px;border-radius:8px;cursor:pointer}
-.seg2 button[aria-pressed="true"]{background:var(--accs);color:var(--acc)}
-.seg2 button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
-.cr{grid-template-columns:190px 1fr 170px}
-.cv{flex-direction:column;align-items:flex-end;gap:0;line-height:1.35}
-.cvt{display:flex;align-items:center;gap:8px}
-.cv small{color:var(--mute);font-weight:500;font-size:12.5px}
-@media(max-width:600px){.cr{grid-template-columns:96px 1fr 76px;gap:10px}.cv small,.cv em{display:none}}
-@media(prefers-reduced-motion:reduce){.blk,.ct i{animation:none}.tip{transition:none}}
+.ch{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap;margin-bottom:6px}
+.cleg{display:flex;align-items:center;gap:14px;padding:6px 12px;border-radius:11px;background:var(--glass);border:1px solid var(--gb);font-size:13px;color:var(--mute)}
+.cleg span{display:inline-flex;align-items:center;gap:7px;font-weight:500;color:var(--ink)}
+.cleg i{display:inline-block;width:10px;height:10px;border-radius:3px}
+.cleg .wt{background:var(--acc)}.cleg .tat{background:#1fa37a}
+.bars{display:flex;flex-direction:column;gap:6px}
+.ct{height:8px;border-radius:99px;background:var(--idle);overflow:hidden}
+.ct i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--acc),color-mix(in srgb,var(--acc) 55%,#7c3aed));animation:in .6s cubic-bezier(.2,.8,.2,1) both;transform-origin:left}
+.ct.tat i{background:linear-gradient(90deg,#1fa37a,#38bdf8)}
+.cr{grid-template-columns:185px 1fr 195px}
+.cv{display:flex;flex-direction:column;align-items:flex-end;gap:3px;line-height:1.3;font-variant-numeric:tabular-nums}
+.cvr{display:flex;align-items:center;gap:7px;font-size:13px}
+.cvr span{color:var(--mute);font-weight:500;font-size:12px}
+.cvr b{font-weight:600}
+.hdr-r{display:flex;align-items:center;gap:10px}
+.gbtn{border:1px solid var(--gb);background:var(--glass);color:var(--mute);width:38px;height:38px;border-radius:12px;display:grid;place-items:center;cursor:pointer;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);transition:background-color .3s,border-color .3s,color .3s}
+.gbtn:hover{color:var(--acc);border-color:var(--acc);background:var(--accs)}
+.empty{height:64px;display:flex;align-items:center;justify-content:center;gap:5px;flex-wrap:wrap;color:var(--mute);font-size:14px;text-align:center;padding:0 16px}
+.mwrap{position:fixed;inset:0;z-index:80;display:grid;place-items:center;padding:20px;background:rgba(10,14,24,.52);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);opacity:0;pointer-events:none;transition:opacity .2s}
+.mwrap.on{opacity:1;pointer-events:auto}
+.modal{width:min(540px,100%);max-height:85vh;overflow-y:auto;padding:26px;border-radius:24px;background:color-mix(in srgb,var(--bg) 86%,transparent);border:1px solid var(--gb);box-shadow:var(--sh);backdrop-filter:blur(24px) saturate(160%);-webkit-backdrop-filter:blur(24px) saturate(160%);transform:translateY(10px) scale(.98);transition:transform .2s}
+.mwrap.on .modal{transform:none}
+.mh{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px}
+.modal h3{font:600 15px 'Bricolage Grotesque',sans-serif;margin:18px 0 8px}
+.modal ol,.modal ul{margin:0;padding-left:18px;color:var(--mute);font-size:14px;line-height:1.7}
+.modal li b{color:var(--ink);font-weight:600}
+@media(max-width:600px){.cr{grid-template-columns:96px 1fr 88px;gap:10px}.cvr em{display:none}}
+@media(prefers-reduced-motion:reduce){.blk,.ct i{animation:none}.tip,.mwrap,.modal{transition:none}}
 </style>
 </head>
 <body>
@@ -139,6 +161,8 @@ input[type=number]:hover{border-color:var(--mute)}input[type=number]:focus{borde
 <symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol>
 <symbol id="loop" viewBox="0 0 24 24"><path d="M17 3.5l3.5 3.5L17 10.5M3.5 11V10a3.5 3.5 0 0 1 3.5-3.5h13.5M7 20.5L3.5 17 7 13.5M20.5 13v1a3.5 3.5 0 0 1-3.5 3.5H3.5"/></symbol>
 <symbol id="gauge" viewBox="0 0 24 24"><path d="M4.2 18a9 9 0 1 1 15.6 0"/><path d="M12 14l4-4.5"/><circle cx="12" cy="14" r="1.2"/></symbol>
+<symbol id="help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.6 2.6 0 0 1 5 .8c0 1.7-2.5 2.2-2.5 3.7"/><circle cx="12" cy="17.2" r=".7" fill="currentColor" stroke="none"/></symbol>
+<symbol id="trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4.5h6V7M6.5 7l1 12.5h9L17.5 7"/></symbol>
 </defs></svg>
 
 <div class="wrap">
@@ -147,9 +171,12 @@ input[type=number]:hover{border-color:var(--mute)}input[type=number]:focus{borde
    <div class="tile lg"><svg class="i"><use href="#cpu"/></svg></div>
    <div><h1>CPU Scheduling Algorithm Simulator</h1><p class="sub">Pick an algorithm, edit the processes, and see how the CPU gets shared.</p></div>
   </div>
-  <div class="mode" role="group" aria-label="Theme">
-   <button id="tl" aria-label="Light mode"><svg class="i"><use href="#sun"/></svg></button>
-   <button id="td" aria-label="Dark mode"><svg class="i"><use href="#moon"/></svg></button>
+  <div class="hdr-r">
+   <button class="gbtn" id="hbtn" aria-label="User guide" title="User guide"><svg class="i"><use href="#help"/></svg></button>
+   <div class="mode" role="group" aria-label="Theme">
+    <button id="tl" aria-label="Light mode"><svg class="i"><use href="#sun"/></svg></button>
+    <button id="td" aria-label="Dark mode"><svg class="i"><use href="#moon"/></svg></button>
+   </div>
   </div>
  </header>
 
@@ -167,7 +194,7 @@ input[type=number]:hover{border-color:var(--mute)}input[type=number]:focus{borde
    <h2>Processes</h2>
    <table><thead><tr><th>Name</th><th>Arrival</th><th>Burst</th><th>Priority</th><th></th></tr></thead><tbody id="rows"></tbody></table>
    <div class="q" id="qrow"><label for="q">Time quantum</label><input type="number" id="q" min="1" value="2"></div>
-   <div class="acts"><button class="btn" id="add"><svg class="i"><use href="#plus"/></svg>Add process</button><button class="btn" id="rand"><svg class="i"><use href="#shuffle"/></svg>Randomize</button></div>
+   <div class="acts"><button class="btn" id="add"><svg class="i"><use href="#plus"/></svg>Add process</button><button class="btn" id="rand"><svg class="i"><use href="#shuffle"/></svg>Randomize</button><button class="btn" id="clr"><svg class="i"><use href="#trash"/></svg>Clear</button></div>
    <div class="presets" role="group" aria-label="Quick test presets"><span>Presets</span><button class="chipb" data-p="bal">Balanced</button><button class="chipb" data-p="conv">Convoy Effect</button><button class="chipb" data-p="idle">Idle Gap</button></div>
    <p class="note">A lower priority number means higher priority.</p>
   </section>
@@ -179,12 +206,33 @@ input[type=number]:hover{border-color:var(--mute)}input[type=number]:focus{borde
  </div>
  <section class="cmp" id="cmp"></section>
  <div class="tip" id="tip" role="tooltip"></div>
+ <div class="mwrap" id="guide" role="dialog" aria-modal="true" aria-labelledby="gtitle" aria-hidden="true">
+  <div class="modal">
+   <div class="mh"><h2 id="gtitle">User Guide</h2><button class="x" id="gclose" aria-label="Close guide"><svg class="i"><use href="#x"/></svg></button></div>
+   <p class="sub2">Quick reference for using the simulator and reading OS metrics.</p>
+   <h3>How to use</h3>
+   <ol>
+    <li><b>Choose an algorithm:</b> Pick any tab at the top (for <b>Round Robin</b>, adjust the <b>Time quantum</b>).</li>
+    <li><b>Edit processes:</b> Modify Arrival, Burst, and Priority directly, use <b>+ Add process</b> / <b>Clear</b>, or load a quick <b>Preset</b>.</li>
+    <li><b>Inspect results:</b> Hover any Gantt block for exact Start, Finish, and Duration, and compare all algorithms at the bottom.</li>
+   </ol>
+   <h3>Key formulas</h3>
+   <ul>
+    <li><b>Turnaround Time (TAT)</b> = Completion − Arrival</li>
+    <li><b>Waiting Time (WT)</b> = Turnaround − Burst</li>
+    <li><b>Response Time (RT)</b> = First CPU Run − Arrival</li>
+    <li><b>CPU Utilization</b> = (Busy Time ÷ Total Time) × 100%</li>
+   </ul>
+   <h3>Priority rule</h3>
+   <ul><li>A <b>lower number</b> means <b>higher priority</b> (Priority <code>1</code> runs before <code>2</code>).</li></ul>
+  </div>
+ </div>
 </div>
 
 <script>
 const A={FCFS:['FCFS','fcfs','First come, first served','Processes run in the order they arrive. Simple, but a long job can hold up everything behind it.'],SJF:['SJF','bolt','Shortest job first','Of the processes that are ready, the one with the smallest burst runs next, and it is never interrupted.'],SRTF:['SRTF','timer','Shortest remaining time first','The preemptive form of SJF: a new arrival with less work left takes over the CPU.'],PRI:['Priority','flag','Priority scheduling','The ready process with the highest priority runs until it finishes.'],PRIP:['Priority (P)','layers','Preemptive priority','A newly arrived process with a higher priority interrupts the one that is running.'],RR:['Round Robin','rr','Round robin','Every process gets one time quantum, then goes to the back of the queue.']};
 const C=['#3b6df0','#e5703a','#1fa37a','#c2489c','#8a5cf0','#d9a21b','#0fa3b8','#e0524f','#5f8a2a','#6b7280'];
-let algo='FCFS',cmpM='wt';
+let algo='FCFS';
 let procs=[[0,5,2],[1,3,1],[2,8,4],[3,6,3]].map((p,i)=>({id:'P'+(i+1),at:p[0],bt:p[1],pr:p[2]}));
 const $=s=>document.querySelector(s),col=i=>C[i%C.length],ic=n=>`<svg class="i"><use href="#${n}"/></svg>`;
 
@@ -219,13 +267,21 @@ function render(){
  const q=Math.max(1,+$('#q').value||1),valid=procs.filter(p=>p.bt>0);
  $('#gt').textContent=A[algo][2]+(algo==='RR'?' (quantum '+q+')':'');
  $('#desc').textContent=A[algo][3];
- if(!valid.length)return;compare(valid,q);
+ if(!valid.length){
+  $('#gw').style.width='100%';
+  $('#track').innerHTML='<div class="empty">No processes yet — click <b>+ Add process</b> or pick a preset below to start.</div>';
+  $('#axis').innerHTML='';$('#order').style.display='none';$('#order').innerHTML='';$('#metrics').innerHTML='';
+  $('#rtab').innerHTML='<tbody><tr><td style="text-align:left;color:var(--mute);padding:16px 0">Add at least one process with Burst &gt; 0 to view metrics.</td></tr></tbody>';
+  $('#cmp').innerHTML='';return;
+ }
+ $('#order').style.display='flex';
+ compare(valid,q);
  const r=sim(valid,algo,q),N=r.P.length,avg=k=>(r.P.reduce((a,p)=>a+p[k],0)/N).toFixed(2);
  const busy=r.tl.filter(s=>s.id!=='idle').reduce((a,s)=>a+s.e-s.s,0),t0=r.tl[0].s,total=r.end-t0;
  $('#metrics').innerHTML=[['clock','Average waiting',avg('wt')+'<small>ms</small>'],['loop','Average turnaround',avg('tat')+'<small>ms</small>'],['bolt','Average response',avg('rt')+'<small>ms</small>'],['gauge','CPU utilization',Math.round(busy/total*100)+'%']]
   .map(m=>`<div class="m"><div class="tile">${ic(m[0])}</div><div><b>${m[2]}</b><span>${m[1]}</span></div></div>`).join('');
  const idx=id=>procs.findIndex(p=>p.id===id);
- $('#gw').style.width=`max(100%,${Math.max(total*48,320)}px)`;
+ $('#gw').style.width=`max(100%,${Math.max(total*34,320)}px)`;
  $('#track').innerHTML=r.tl.map(s=>`<div data-id="${s.id}" data-s="${s.s}" data-e="${s.e}" data-c="${s.id==='idle'?'':col(idx(s.id))}" class="blk ${s.id==='idle'?'idle':''}" style="left:${(s.s-t0)/total*100}%;width:${(s.e-s.s)/total*100}%;${s.id==='idle'?'':'background-color:'+col(idx(s.id))+';background-image:linear-gradient(180deg,rgba(255,255,255,.22),rgba(255,255,255,0))'}">${s.id==='idle'?'idle':s.id}</div>`).join('');
  $('#axis').innerHTML=[...new Set([t0,...r.tl.map(s=>s.e)])].map(v=>`<i style="left:${(v-t0)/total*100}%">${v}</i>`).join('');
  $('#order').innerHTML='<span class="ol">Execution order</span>'+r.tl.map(s=>s.id==='idle'?'<span class="op idle">IDLE</span>':`<span class="op" style="--c:${col(idx(s.id))}">${s.id}</span>`).join('<span class="oa" aria-hidden="true">→</span>');
@@ -235,9 +291,9 @@ function render(){
 }
 function compare(valid,q){
  const rs=Object.keys(A).map(k=>{const r=sim(valid,k,q),n=r.P.length;return{k,wt:r.P.reduce((a,p)=>a+p.wt,0)/n,tat:r.P.reduce((a,p)=>a+p.tat,0)/n}});
- const M=cmpM,max=Math.max(...rs.map(r=>r[M]))||1,min=Math.min(...rs.map(r=>r[M])),oth=M==='wt'?'tat':'wt',nm=k=>A[k][0]+(k==='RR'?' (q='+q+')':'');
- $('#cmp').innerHTML='<div class="ch"><div><h2>Compare algorithms</h2><p class="sub2">Same processes, every algorithm. Shorter is better. Select a row to view it above.</p></div><div class="seg2" role="group" aria-label="Compare by"><button data-m="wt" aria-pressed="'+(M==='wt')+'">Waiting time</button><button data-m="tat" aria-pressed="'+(M==='tat')+'">Turnaround time</button></div></div>'+
-  rs.map(r=>`<button class="cr ${r.k===algo?'on':''}" data-a="${r.k}"><span class="cn">${ic(A[r.k][1])}${nm(r.k)}</span><span class="ct"><i style="width:${Math.max(r[M]/max*100,3)}%"></i></span><span class="cv"><span class="cvt">${r[M]===min?'<em>Lowest</em>':''}<b>${r[M].toFixed(2)} ms</b></span><small>${oth==='wt'?'Waiting':'Turnaround'} ${r[oth].toFixed(2)} ms</small></span></button>`).join('');
+ const max=Math.max(...rs.map(r=>r.tat))||1,minWt=Math.min(...rs.map(r=>r.wt)),minTat=Math.min(...rs.map(r=>r.tat)),nm=k=>A[k][0]+(k==='RR'?' (q='+q+')':'');
+ $('#cmp').innerHTML='<div class="ch"><div><h2>Compare algorithms</h2><p class="sub2">Waiting &amp; Turnaround time on the same scale. Shorter is better. Select a row to view it above.</p></div><div class="cleg" aria-label="Legend"><span><i class="wt"></i>Waiting time</span><span><i class="tat"></i>Turnaround time</span></div></div>'+
+  rs.map(r=>`<button class="cr ${r.k===algo?'on':''}" data-a="${r.k}"><span class="cn">${ic(A[r.k][1])}${nm(r.k)}</span><span class="bars"><span class="ct"><i style="width:${Math.max(r.wt/max*100,2)}%"></i></span><span class="ct tat"><i style="width:${Math.max(r.tat/max*100,2)}%"></i></span></span><span class="cv"><span class="cvr">${r.wt===minWt?'<em>Lowest</em>':''}<span>WT</span><b>${r.wt.toFixed(2)} ms</b></span><span class="cvr">${r.tat===minTat?'<em>Lowest</em>':''}<span>TAT</span><b>${r.tat.toFixed(2)} ms</b></span></span></button>`).join('');
 }
 function rows(){
  $('#rows').innerHTML=procs.map((p,i)=>`<tr><td class="pid"><span class="dot" style="background:${col(i)}"></span>${p.id}</td>`+
@@ -248,10 +304,17 @@ function tabs(){
  $('#tabs').innerHTML=Object.entries(A).map(([k,v])=>`<button data-a="${k}" aria-pressed="${k===algo}">${ic(v[1])}${v[0]}</button>`).join('');
  $('#qrow').style.display=algo==='RR'?'flex':'none';
 }
-$('#cmp').onclick=e=>{const m=e.target.closest('[data-m]');if(m){cmpM=m.dataset.m;render();return}const b=e.target.closest('[data-a]');if(b){algo=b.dataset.a;tabs();render();window.scrollTo({top:0,behavior:'smooth'})}};
+$('#cmp').onclick=e=>{const b=e.target.closest('[data-a]');if(b){algo=b.dataset.a;tabs();render();window.scrollTo({top:0,behavior:'smooth'})}};
 $('#tabs').onclick=e=>{const b=e.target.closest('[data-a]');if(b){algo=b.dataset.a;tabs();render()}};
 $('#rows').oninput=e=>{const t=e.target;if(t.dataset.k){procs[t.dataset.i][t.dataset.k]=Math.max(0,+t.value||0);render()}};
-$('#rows').onclick=e=>{const d=e.target.closest('[data-del]');if(d&&procs.length>1){procs.splice(+d.dataset.del,1);procs.forEach((p,i)=>p.id='P'+(i+1));rows();render()}};
+$('#rows').onclick=e=>{const d=e.target.closest('[data-del]');if(d){procs.splice(+d.dataset.del,1);procs.forEach((p,i)=>p.id='P'+(i+1));rows();render()}};
+$('#clr').onclick=()=>{procs=[];rows();render()};
+const gd=$('#guide');
+function toggleGuide(on){gd.classList.toggle('on',on);gd.setAttribute('aria-hidden',!on)}
+$('#hbtn').onclick=()=>toggleGuide(true);
+$('#gclose').onclick=()=>toggleGuide(false);
+gd.onclick=e=>{if(e.target===gd)toggleGuide(false)};
+addEventListener('keydown',e=>{if(e.key==='Escape'&&gd.classList.contains('on'))toggleGuide(false)});
 $('#q').oninput=render;
 $('#add').onclick=()=>{if(procs.length<10){procs.push({id:'P'+(procs.length+1),at:procs.length,bt:3,pr:1});rows();render()}};
 $('#rand').onclick=()=>{const n=4+Math.floor(Math.random()*3);procs=Array.from({length:n},(_,i)=>({id:'P'+(i+1),at:Math.floor(Math.random()*7),bt:1+Math.floor(Math.random()*9),pr:1+Math.floor(Math.random()*5)}));rows();render()};

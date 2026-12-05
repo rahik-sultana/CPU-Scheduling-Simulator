@@ -2,6 +2,8 @@
 
 An interactive, glassmorphic web-based **CPU Scheduling Algorithm Simulator** built for our **Operating Systems Final Lab Project**. It lets you simulate, visualize, and compare classic CPU scheduling algorithms in real time with Light and Dark mode support.
 
+**Live Demo:** https://shaddhow.github.io/CPU-Scheduling-Simulator/
+
 ## Supported Algorithms
 
 1. **FCFS** — First Come, First Served (Non-Preemptive)

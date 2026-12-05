@@ -55,7 +55,8 @@ h2{font:600 20px 'Bricolage Grotesque',sans-serif;letter-spacing:-.02em;margin:0
 .m b{display:block;font:700 30px/1 'Bricolage Grotesque',sans-serif;letter-spacing:-.03em}
 .m span{color:var(--mute);font-size:13px}
 @media(max-width:760px){.metrics{grid-template-columns:1fr 1fr;row-gap:20px}.m:nth-child(3){border-left:0;padding-left:0}}
-.cols{display:grid;grid-template-columns:minmax(0,370px) minmax(0,1fr);gap:44px;margin-top:34px;padding-top:30px;border-top:1px solid var(--line)}
+.cols{display:grid;grid-template-columns:minmax(0,370px) minmax(0,1fr);gap:44px;margin-top:16px}
+.cols+.hero{margin-top:30px}
 @media(max-width:900px){.cols{grid-template-columns:1fr;gap:34px}}
 table{width:100%;border-collapse:collapse}
 th{font:500 13px Figtree;color:var(--mute);text-align:left;padding:14px 6px 8px}
@@ -182,13 +183,6 @@ input[type=number]:hover{border-color:var(--mute)}input[type=number]:focus{borde
 
  <nav class="tabs" id="tabs" aria-label="Algorithm"></nav>
 
- <section class="hero">
-  <div class="hh"><div><h2 id="gt"></h2><p class="desc" id="desc"></p></div></div>
-  <div class="scroll"><div id="gw"><div class="track" id="track"></div><div class="axis" id="axis"></div></div></div>
-  <div class="order" id="order"></div>
-  <div class="metrics" id="metrics"></div>
- </section>
-
  <div class="cols">
   <section>
    <h2>Processes</h2>
@@ -204,6 +198,13 @@ input[type=number]:hover{border-color:var(--mute)}input[type=number]:focus{borde
    <div class="scroll"><table id="rtab"></table></div>
   </section>
  </div>
+
+ <section class="hero">
+  <div class="hh"><div><h2 id="gt"></h2><p class="desc" id="desc"></p></div></div>
+  <div class="scroll"><div id="gw"><div class="track" id="track"></div><div class="axis" id="axis"></div></div></div>
+  <div class="order" id="order"></div>
+  <div class="metrics" id="metrics"></div>
+ </section>
  <section class="cmp" id="cmp"></section>
  <div class="tip" id="tip" role="tooltip"></div>
  <div class="mwrap" id="guide" role="dialog" aria-modal="true" aria-labelledby="gtitle" aria-hidden="true">
